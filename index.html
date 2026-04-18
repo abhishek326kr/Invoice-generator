@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Browser Invoice Studio</p>
+        <h1>Create polished invoices in seconds</h1>
+        <p class="hero-copy">Enter client details, add products dynamically, and export a premium invoice experience with a sleek violet and cyan visual style.</p>
+      </div>
+      <div class="hero-badge">
+        <span>Export</span>
+        <strong>Print and PDF Ready</strong>
+      </div>
+    </header>
+
+    <main class="app-grid">
+      <section class="panel form-panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-kicker">Input Form</p>
+            <h2>Invoice Details</h2>
+          </div>
+          <button id="clearFormBtn" class="btn btn-soft" type="button">Clear Form</button>
+        </div>
+
+        <form id="invoiceForm" novalidate>
+          <div class="form-section">
+            <div class="section-title-row">
+              <h3>Company</h3>
+              <span class="hint">Optional logo upload included</span>
+            </div>
+            <div class="grid-2">
+              <label>
+                Company Name
+                <input type="text" id="companyName" placeholder="Company name">
+              </label>
+              <label>
+                Payment Status
+                <select id="paymentStatus">
+                  <option value="Unpaid" selected>Unpaid</option>
+                  <option value="Paid">Paid</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Upload Logo
+              <input type="file" id="logoUpload" accept="image/*">
+            </label>
+          </div>
+
+          <div class="form-section">
+            <div class="section-title-row">
+              <h3>Client Details</h3>
+              <span class="hint">Required fields are validated</span>
+            </div>
+            <div class="grid-2">
+              <label>
+                Full Name
+                <input type="text" id="clientName" required placeholder="Client full name">
+              </label>
+              <label>
+                Phone Number
+                <input type="tel" id="clientPhone" required placeholder="+1 555 123 4567">
+              </label>
+            </div>
+            <label>
+              Address
+              <textarea id="clientAddress" required rows="3" placeholder="Street, city, postal code"></textarea>
+            </label>
+            <div class="grid-2">
+              <label>
+                Country
+                <input type="text" id="clientCountry" required placeholder="Country">
+              </label>
+              <label>
+                Email ID
+                <input type="email" id="clientEmail" required placeholder="client@example.com">
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-title-row">
+              <h3>Invoice Details</h3>
+              <span class="hint">Invoice number and date are auto-filled</span>
+            </div>
+            <div class="grid-2">
+              <label>
+                Invoice Number
+                <input type="text" id="invoiceNumber" readonly>
+              </label>
+              <label>
+                Date
+                <input type="date" id="invoiceDate">
+              </label>
+            </div>
+            <div class="grid-2">
+              <label>
+                Tax (%)
+                <input type="number" id="taxRate" min="0" step="0.01" placeholder="0">
+              </label>
+              <label>
+                Payment QR / Link
+                <input type="url" id="paymentQr" placeholder="https://example.com/pay">
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-title-row">
+              <h3>Products</h3>
+              <button id="addProductBtn" class="btn btn-accent" type="button">Add Product</button>
+            </div>
+            <div id="productList" class="product-list"></div>
+          </div>
+
+          <div class="form-actions">
+            <button id="generateBtn" class="btn btn-primary" type="submit">Generate Invoice</button>
+            <button id="printBtn" class="btn btn-soft" type="button">Download PDF</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-kicker">Live Preview</p>
+            <h2>Invoice Preview</h2>
+          </div>
+        </div>
+
+        <article id="invoicePreview" class="invoice-sheet">
+          <div class="invoice-topbar"></div>
+          <div class="invoice-header">
+            <div class="brand-block">
+              <div class="logo-frame">
+                <img id="previewLogo" alt="Company logo preview">
+                <span id="logoFallback">CG</span>
+              </div>
+              <div>
+                <h3 id="previewCompanyName">Company Name</h3>
+                <p class="muted">Branded invoice document</p>
+              </div>
+            </div>
+            <div class="invoice-meta">
+              <span class="status-badge unpaid" id="previewStatus">Unpaid</span>
+              <div class="meta-card">
+                <span>Invoice No.</span>
+                <strong id="previewInvoiceNumber">INV-2026-0001</strong>
+              </div>
+              <div class="meta-card">
+                <span>Date</span>
+                <strong id="previewDate">YYYY-MM-DD</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="invoice-body">
+            <div class="details-grid">
+              <div class="details-card">
+                <p class="card-title">Bill To</p>
+                <strong id="previewClientName">Client Name</strong>
+                <p id="previewClientAddress">Client address</p>
+                <p id="previewClientCountry">Country</p>
+                <p id="previewClientPhone">Phone number</p>
+                <p id="previewClientEmail">Email address</p>
+              </div>
+              <div class="details-card signature-card">
+                <p class="card-title">Authorized Signature</p>
+                <div class="signature-line">Authorized Signatory</div>
+                <p class="muted">Generated electronically</p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="invoice-table">
+                <thead>
+                  <tr>
+                    <th>Product Name</th>
+                    <th>Subscription</th>
+                    <th>Validity</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="previewProducts"></tbody>
+              </table>
+            </div>
+
+            <div class="summary-grid">
+              <div class="payment-card">
+                <p class="card-title">Payment</p>
+                <div id="previewQrBox" class="qr-box qr-placeholder">No QR / payment link added</div>
+              </div>
+              <div class="totals-card">
+                <div class="summary-line">
+                  <span>Subtotal</span>
+                  <strong id="previewSubtotal">$0.00</strong>
+                </div>
+                <div class="summary-line">
+                  <span>Tax</span>
+                  <strong id="previewTax">$0.00</strong>
+                </div>
+                <div class="summary-line total-line">
+                  <span>Total Amount</span>
+                  <strong id="previewTotal">$0.00</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <template id="productRowTemplate">
+    <div class="product-row">
+      <div class="product-grid">
+        <label>
+          Product Name
+          <input type="text" class="product-name" required placeholder="Product or service">
+        </label>
+        <label>
+          Subscription Type
+          <select class="subscription-type">
+            <option value="Monthly">Monthly</option>
+            <option value="Yearly">Yearly</option>
+            <option value="Lifetime">Lifetime</option>
+          </select>
+        </label>
+        <label>
+          Validity
+          <input type="text" class="product-validity" placeholder="e.g. 30 Days">
+        </label>
+        <label>
+          Amount
+          <input type="number" class="product-amount" min="0" step="0.01" required placeholder="0.00">
+        </label>
+      </div>
+      <button class="remove-product" type="button" aria-label="Remove product">Remove</button>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
